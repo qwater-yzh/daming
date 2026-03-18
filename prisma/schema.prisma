@@ -1,0 +1,161 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Auth 模块 - User 表
+model User {
+  id                String   @id @default(cuid())
+  secondmeUserId    String   @unique @map("secondme_user_id")
+  accessToken       String   @map("access_token")
+  refreshToken      String   @map("refresh_token")
+  tokenExpiresAt    DateTime @map("token_expires_at")
+
+  // Profile 模块字段
+  nickname          String?
+  avatar            String?
+  shades            String?  // JSON string of interests
+
+  // 软记忆/知识库
+  softMemories      String?  // JSON string of memories
+
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+// 角色档案 - 古今幻境模块
+model Character {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  characterName String   @map("character_name")  // 角色名（如"李白"、"苏东坡"）
+  era           String?  // 所属朝代 (tang/song/ming)
+  roleType      String   @default("custom") @map("role_type")  // 阶层:身份 (e.g., "commoner:诗人")
+  bio           String?  // 角色背景
+  avatar        String?
+  reputation    Int      @default(0) // 声望值
+  items         String?  // JSON：物品栏
+
+  // 扩展字段
+  personality   String?  // JSON：性格标签数组
+  achievements  String?  // JSON：成就记录
+  stats         String?  // JSON：属性值（文采、威望、人脉等）
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("characters")
+}
+
+// 历史场景 - 古今幻境模块
+model Scene {
+  id          String   @id @default(cuid())
+  sceneId     String   @unique @map("scene_id")  // 场景唯一标识
+  title       String
+  description String?
+  era         String   // 朝代
+  imageUrl    String?  @map("image_url")
+  content     String?  // 场景文本/剧本
+  choices     String?  // JSON：选项配置
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  plotRecords PlotRecord[]
+
+  @@map("scenes")
+}
+
+// 情节记录 - 古今幻境模块
+model PlotRecord {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  sceneId     String   @map("scene_id")
+  characterId String?  @map("character_id")
+  choice      String?  // 玩家选择
+  result      String?  // 选择后果
+  timestamp   DateTime @default(now())
+
+  scene       Scene?   @relation(fields: [sceneId], references: [sceneId])
+
+  @@map("plot_records")
+}
+
+// 赛季信息 - 古今幻境模块
+model Season {
+  id          String   @id @default(cuid())
+  seasonId    String   @unique @map("season_id")
+  name        String
+  theme       String?  // 主题（如"贞观之治"）
+  startDate   DateTime @map("start_date")
+  endDate     DateTime @map("end_date")
+  isActive    Boolean  @default(false) @map("is_active")
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("seasons")
+}
+
+// UGC 内容 - 古今幻境模块
+model UGCContent {
+  id          String   @id @default(cuid())
+  authorId    String   @map("author_id")
+  title       String
+  contentType String   @map("content_type") // case/poetry/event
+  content     String
+  status      String   @default("pending") // pending/approved/rejected
+  seasonId    String?  @map("season_id")
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("ugc_contents")
+}
+
+// 用户游戏进度 - 古今幻境模块
+model GameProgress {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  sceneId       String   @map("scene_id")  // tang/ming/yamen
+
+  // 通用属性
+  score         Int      @default(0)       // 总分数
+  level         Int      @default(1)       // 等级
+
+  // 各场景特有属性 (JSON)
+  sceneData     String?  @map("scene_data")
+
+  // 大唐诗会
+  talent        Int      @default(0)       // 文采值
+  prestige      Int      @default(0)       // 声望值
+  poetryCount   Int      @default(0)       // 诗词数量
+
+  // 大明早朝
+  nationalPower Int      @default(50)      // 国力
+  treasury      Int      @default(50)      // 国库
+  popularSupport Int     @default(50)     // 民心
+
+  // 县衙断案
+  integrity     Int      @default(80)      // 清廉度
+  accuracy      Int      @default(0)       // 断案准确率
+  casesSolved   Int      @default(0)       // 侦破案件数
+
+  // 统计
+  playTime      Int      @default(0)       // 游玩次数(分钟)
+  lastPlayedAt DateTime @map("last_played_at")
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, sceneId])
+  @@map("game_progress")
+}

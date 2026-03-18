@@ -1,0 +1,3498 @@
+@import "tailwindcss";
+
+/* Tailwind v4 主题配置 */
+@theme {
+  --color-primary-black: #1A1A1A;
+  --color-cinnabar-red: #C0392B;
+  --color-imperial-gold: #D4AF37;
+  --color-cloud-white: #ECF0F1;
+  --color-turquoise-blue: #2980B9;
+  --color-ink-black: #2C3E50;
+  --color-rice-paper: rgba(255, 250, 240, 0.95);
+  --color-tang-warm: #E74C3C;
+  --color-ming-royal: #8E44AD;
+  --color-yamen-solemn: #5D6D7E;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  min-height: 100vh;
+  font-family: 'Noto Serif SC', 'SimSun', serif;
+  background: #1A1A1A;
+  color: #ECF0F1;
+  overflow: hidden;
+}
+
+/* 动态背景层 */
+.background-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* 场景背景 */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.scene.active {
+  opacity: 1;
+}
+
+/* 场景1 - 水墨山水 */
+.scene-1 {
+  background:
+    linear-gradient(to bottom, rgba(26, 26, 26, 0.3), rgba(26, 26, 26, 0.8)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5f5f5'/%3E%3Cstop offset='100%25' style='stop-color:%23d0d0d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 800 L0 500 Q200 300 400 450 T800 350 L1200 400 L1200 800 Z' fill='%23e8e8e8'/%3E%3Cpath d='M0 800 L0 600 Q300 400 500 500 T900 450 L1200 500 L1200 800 Z' fill='%23d8d8d8'/%3E%3Cpath d='M0 800 L0 650 Q200 550 400 600 T700 580 L1200 600 L1200 800 Z' fill='%23c8c8c8'/%3E%3C/svg%3E");
+}
+
+/* 场景2 - 红色灯笼 */
+.scene-2 {
+  background:
+    linear-gradient(to bottom, rgba(26, 26, 26, 0.4), rgba(26, 26, 26, 0.9)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%231a1a1a'/%3E%3Ccircle cx='300' cy='150' r='60' fill='%23C0392B'/%3E%3Ccircle cx='300' cy='150' r='50' fill='%23E74C3C'/%3E%3Ccircle cx='300' cy='130' r='8' fill='%23D4AF37'/%3E%3Cpath d='M260 210 L340 210 L330 280 L270 280 Z' fill='%23C0392B'/%3E%3Ccircle cx='900' cy='150' r='60' fill='%23C0392B'/%3E%3Ccircle cx='900' cy='150' r='50' fill='%23E74C3C'/%3E%3Ccircle cx='900' cy='130' r='8' fill='%23D4AF37'/%3E%3Cpath d='M860 210 L940 210 L930 280 L870 280 Z' fill='%23C0392B'/%3E%3C/svg%3E");
+}
+
+/* 场景3 - 古典建筑 */
+.scene-3 {
+  background:
+    linear-gradient(to bottom, rgba(26, 26, 26, 0.3), rgba(26, 26, 26, 0.85)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%231a1a1a'/%3E%3Cpath d='M500 400 L600 250 L700 400 Z' fill='%232C3E50'/%3E%3Cpath d='M450 400 L600 200 L750 400 Z' fill='%2334495e'/%3E%3Crect x='550' y='400' width='100' height='150' fill='%235D6D7E'/%3E%3Crect x='570' y='450' width='60' height='100' fill='%231a1a1a'/%3E%3C/svg%3E");
+}
+
+/* 暗色遮罩 */
+.dark-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 26, 26, 0.6);
+  z-index: 1;
+}
+
+/* 主容器 */
+.login-container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* 左右分栏布局 */
+.login-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 600px;
+  background: rgba(255, 250, 240, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(212, 175, 55, 0.1);
+}
+
+/* 左侧区域 */
+.login-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+  background: rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 左侧装饰线 */
+.login-left::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(to bottom, transparent, #D4AF37, transparent);
+  transform: translateY(-50%);
+}
+
+/* 右侧登录表单 */
+.login-right {
+  width: 420px;
+  background: rgba(255, 250, 240, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+  position: relative;
+}
+
+/* 宣纸纹理效果 */
+.login-right::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* 标题样式 - 书法字体 */
+.title-brush {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 4rem;
+  color: #C0392B;
+  text-shadow:
+    2px 2px 0 #D4AF37,
+    4px 4px 8px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+/* 副标题 */
+.subtitle {
+  font-family: 'ZCOOL QingKe HuangYou', sans-serif;
+  font-size: 1.5rem;
+  color: #D4AF37;
+  letter-spacing: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+/* 欢迎文字 */
+.welcome-text {
+  color: #ECF0F1;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* 右侧表单标题 */
+.form-title {
+  font-size: 1.8rem;
+  color: #1A1A1A;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* 表单描述 */
+.form-desc {
+  color: #5D6D7E;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+/* 输入框组 */
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-label {
+  display: block;
+  color: #2C3E50;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  background: #fff;
+  color: #1A1A1A;
+  transition: all 0.3s ease;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.input-field::placeholder {
+  color: #a0a0a0;
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ECF0F1;
+  background: linear-gradient(135deg, #C0392B 0%, #E74C3C 100%);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(192, 57, 43, 0.4);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* 按钮装饰 */
+.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.login-btn:hover::before {
+  left: 100%;
+}
+
+/* 底部链接 */
+.bottom-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #5D6D7E;
+  font-size: 0.85rem;
+}
+
+.bottom-link a {
+  color: #C0392B;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.bottom-link a:hover {
+  text-decoration: underline;
+}
+
+/* 装饰元素 */
+.decoration-line {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  margin: 1.5rem auto;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-delay-100 { animation-delay: 0.1s; opacity: 0; }
+.animate-delay-200 { animation-delay: 0.2s; opacity: 0; }
+.animate-delay-300 { animation-delay: 0.3s; opacity: 0; }
+.animate-delay-400 { animation-delay: 0.4s; opacity: 0; }
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .login-wrapper {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .login-left {
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .login-left::before {
+    display: none;
+  }
+
+  .login-right {
+    width: 100%;
+    padding: 2rem;
+  }
+
+  .title-brush {
+    font-size: 3rem;
+  }
+}
+
+/* ==================== 登录后首页样式 ==================== */
+
+/* 首页布局 */
+.home-layout {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+  overflow: hidden;
+}
+
+/* 左侧边栏 */
+.sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #2C1810 0%, #1a0f0a 100%);
+  border-right: 1px solid #D4AF37;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  padding: 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.sidebar-logo h1 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.75rem;
+  color: #D4AF37;
+  letter-spacing: 0.25rem;
+}
+
+.sidebar-logo p {
+  font-size: 0.7rem;
+  color: #888;
+  letter-spacing: 0.15rem;
+  margin-top: 0.25rem;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  margin: 1rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, #3d2817 0%, #2a1a10 100%);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 12px;
+}
+
+.user-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #D4AF37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #D4AF37;
+  background: #2a1a10;
+}
+
+.user-info h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.25rem;
+  color: #FFF;
+}
+
+.user-info p {
+  font-size: 0.7rem;
+  color: #D4AF37;
+}
+
+/* 属性条 */
+.user-stats {
+  margin-top: 0.75rem;
+}
+
+.stat-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat-bar-label {
+  font-size: 0.65rem;
+  color: #888;
+  width: 2rem;
+}
+
+.stat-bar-track {
+  flex: 1;
+  height: 6px;
+  background: #1a1a1a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.stat-bar-fill.prestige {
+  background: linear-gradient(90deg, #C0392B, #E74C3C);
+}
+
+.stat-bar-value {
+  font-size: 0.65rem;
+  color: #888;
+  width: 2rem;
+  text-align: right;
+}
+
+/* 场景选择卡片 */
+.scene-card {
+  margin: 1rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, #3d2817 0%, #2a1a10 100%);
+  border: 1px solid rgba(192, 57, 43, 0.7);
+  border-radius: 12px;
+}
+
+.scene-card h4 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.1rem;
+  color: #FFF;
+  margin-bottom: 0.75rem;
+}
+
+.scene-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.scene-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.scene-btn:hover {
+  transform: translateY(-2px);
+}
+
+.scene-btn-tang {
+  background: #4A235A;
+  border: 1px solid #E74C3C;
+}
+
+.scene-btn-tang:hover {
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.scene-btn-ming {
+  background: #1a1a2e;
+  border: 1px solid #D4AF37;
+}
+
+.scene-btn-ming:hover {
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.scene-btn-yamen {
+  background: #1C2833;
+  border: 1px solid #5D6D7E;
+}
+
+.scene-btn-yamen:hover {
+  box-shadow: 0 4px 12px rgba(93, 109, 126, 0.3);
+}
+
+.scene-btn-icon {
+  font-size: 1.25rem;
+}
+
+.scene-btn-label {
+  font-size: 0.65rem;
+  color: #FFF;
+  margin-top: 0.25rem;
+}
+
+/* 进入场景按钮 */
+.enter-scene-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
+  border: none;
+  border-radius: 6px;
+  color: #FFF;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 0.9rem;
+  letter-spacing: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.enter-scene-btn:hover {
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.4);
+}
+
+/* 遇见知己卡片 */
+.match-card {
+  margin: 1rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, #3d2817 0%, #2a1a10 100%);
+  border: 1px solid rgba(142, 68, 173, 0.6);
+  border-radius: 12px;
+}
+
+.match-card h4 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1rem;
+  color: #FFF;
+  margin-bottom: 0.25rem;
+}
+
+.match-card p {
+  font-size: 0.65rem;
+  color: #888;
+  margin-bottom: 0.75rem;
+}
+
+.match-btn {
+  width: 100%;
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid #D4AF37;
+  border-radius: 15px;
+  color: #D4AF37;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.match-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* 右侧主区域 */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 聊天窗口 */
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(26, 26, 26, 0.8);
+  border-radius: 12px;
+  margin: 1rem;
+  overflow: hidden;
+}
+
+/* 聊天头部 */
+.chat-header {
+  padding: 1rem 1.5rem;
+  background: linear-gradient(180deg, #3d2817 0%, #2a1a10 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header-info h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.1rem;
+  color: #FFF;
+}
+
+.chat-header-info p {
+  font-size: 0.65rem;
+  color: #888;
+}
+
+.chat-header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-header-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid #666;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.chat-header-btn:hover {
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+
+/* 聊天消息区域 */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* 消息气泡 */
+.message {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 80%;
+}
+
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.message-avatar.ai {
+  background: #4A235A;
+  color: #FFF;
+}
+
+.message-avatar.user {
+  background: #C0392B;
+  color: #FFF;
+}
+
+.message-bubble {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.message.ai .message-bubble {
+  background: rgba(42, 26, 16, 0.8);
+  color: #CCC;
+}
+
+.message.user .message-bubble {
+  background: #3d2817;
+  color: #D4AF37;
+}
+
+/* 聊天输入区 */
+.chat-input-area {
+  padding: 1rem;
+  background: rgba(42, 26, 16, 0.5);
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.chat-input-wrapper {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  background: #2a1a10;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 20px;
+  color: #ECF0F1;
+  font-size: 0.9rem;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.chat-input::placeholder {
+  color: #666;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #D4AF37;
+}
+
+.send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
+  border: none;
+  color: #FFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.4);
+}
+
+.send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 右侧挂件区域 */
+.widgets {
+  width: 140px;
+  flex-shrink: 0;
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.widget-card {
+  padding: 1rem;
+  background: linear-gradient(180deg, #3d2817 0%, #2a1a10 100%);
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.widget-card.daily-poem {
+  border: 1px solid rgba(212, 175, 55, 0.6);
+}
+
+.widget-card.history-trace {
+  border: 1px solid rgba(192, 57, 43, 0.6);
+}
+
+.widget-card.status {
+  border: 1px solid rgba(142, 68, 173, 0.6);
+}
+
+.widget-card h4 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.widget-card.daily-poem h4 {
+  color: #D4AF37;
+}
+
+.widget-card.history-trace h4 {
+  color: #C0392B;
+}
+
+.widget-card.status h4 {
+  color: #8E44AD;
+}
+
+/* 每日诗词内容 */
+.poem-content {
+  font-family: 'KaiTi', serif;
+  font-size: 0.8rem;
+  color: #FFF;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.poem-author {
+  font-size: 0.65rem;
+  color: #888;
+  margin-top: 0.5rem;
+}
+
+/* 历史足迹 */
+.trace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.trace-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+}
+
+.trace-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.trace-item:nth-child(1) .trace-dot { background: #C0392B; }
+.trace-item:nth-child(2) .trace-dot { background: #D4AF37; }
+.trace-item:nth-child(3) .trace-dot { background: #8E44AD; }
+.trace-item:nth-child(4) .trace-dot { background: #5D6D7E; }
+
+.trace-text {
+  flex: 1;
+  color: #CCC;
+}
+
+.trace-points {
+  color: #888;
+}
+
+/* 属性状态 */
+.status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.status-label {
+  font-size: 0.65rem;
+  color: #CCC;
+}
+
+.status-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.status-bar-track {
+  flex: 1;
+  height: 8px;
+  background: #1a1a1a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.status-bar-fill.talent { background: #C0392B; }
+.status-bar-fill.prestige { background: #D4AF37; }
+.status-bar-fill.wealth { background: #27AE60; }
+.status-bar-fill.connection { background: #3498DB; }
+
+.status-value {
+  font-size: 0.6rem;
+  color: #888;
+  width: 1.5rem;
+  text-align: right;
+}
+
+/* ==================== 大唐诗会场景页面样式 ==================== */
+
+.tang-scene {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2d1f3d 0%, #1a1a2e 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.tang-scene-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #D4AF37;
+}
+
+/* 顶部状态栏 */
+.tang-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.tang-header .back-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 4px;
+  color: #D4AF37;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tang-header .back-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-title .era-badge {
+  padding: 0.25rem 0.5rem;
+  background: #C0392B;
+  border-radius: 4px;
+  color: #FFF;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.header-title h1 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.5rem;
+  color: #D4AF37;
+  letter-spacing: 0.25rem;
+}
+
+.header-stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header-stats .stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-stats .stat-icon {
+  font-size: 1.1rem;
+}
+
+.header-stats .stat-value {
+  color: #D4AF37;
+  font-weight: bold;
+}
+
+/* 主内容区 */
+.tang-main {
+  flex: 1;
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* 左侧游戏区域 */
+.game-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 介绍阶段 */
+.game-intro {
+  text-align: center;
+  max-width: 500px;
+  padding: 3rem;
+  background: linear-gradient(180deg, rgba(74, 35, 90, 0.3) 0%, rgba(26, 26, 46, 0.3) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+}
+
+.intro-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.game-intro h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 2rem;
+  color: #D4AF37;
+  margin-bottom: 1rem;
+}
+
+.game-intro p {
+  color: #CCC;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.intro-features {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.intro-features .feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.intro-features .feature-icon {
+  font-size: 1.5rem;
+}
+
+.intro-features .feature span:last-child {
+  font-size: 0.85rem;
+  color: #AAA;
+}
+
+.start-btn {
+  padding: 1rem 3rem;
+  background: linear-gradient(135deg, #C0392B 0%, #E74C3C 100%);
+  border: none;
+  border-radius: 8px;
+  color: #FFF;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(192, 57, 43, 0.4);
+}
+
+/* 游戏进行中 */
+.game-play {
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  background: rgba(42, 26, 16, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+}
+
+.round-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.round-info span {
+  color: #AAA;
+  font-size: 0.9rem;
+}
+
+.timer {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.keyword-display {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(74, 35, 90, 0.5);
+  border-radius: 12px;
+}
+
+.keyword-label {
+  display: block;
+  color: #AAA;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.keyword-char {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 3rem;
+  color: #D4AF37;
+}
+
+.answer-area {
+  margin-bottom: 1rem;
+}
+
+.answer-input {
+  width: 100%;
+  height: 120px;
+  padding: 1rem;
+  background: rgba(26, 26, 46, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  color: #FFF;
+  font-family: 'KaiTi', serif;
+  font-size: 1.1rem;
+  resize: none;
+  margin-bottom: 1rem;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: #D4AF37;
+}
+
+.answer-input::placeholder {
+  color: #666;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.875rem;
+  background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
+  border: none;
+  border-radius: 8px;
+  color: #FFF;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.4);
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hint {
+  text-align: center;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+/* 结果阶段 */
+.game-result {
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  background: rgba(42, 26, 16, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.result-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.game-result h3 {
+  color: #AAA;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.result-score {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #D4AF37;
+  margin-bottom: 1.5rem;
+}
+
+.ai-poem {
+  background: rgba(74, 35, 90, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.ai-poem h4 {
+  color: #D4AF37;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.poem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.poem-header h4 {
+  margin-bottom: 0;
+}
+
+.speak-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.speak-btn:hover {
+  background: rgba(212, 175, 55, 0.3);
+  transform: scale(1.1);
+}
+
+.speak-btn.speaking {
+  background: rgba(192, 57, 43, 0.3);
+  border-color: #C0392B;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.poem-content {
+  color: #CCC;
+  font-family: 'KaiTi', serif;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.result-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.continue-btn {
+  flex: 1;
+  padding: 0.875rem;
+  background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
+  border: none;
+  border-radius: 8px;
+  color: #FFF;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exit-btn {
+  flex: 1;
+  padding: 0.875rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 8px;
+  color: #AAA;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exit-btn:hover {
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+
+/* 右侧聊天区域 */
+.chat-area {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(42, 26, 16, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chat-area .chat-header {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-area .chat-header h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.1rem;
+  color: #FFF;
+}
+
+.chat-status {
+  font-size: 0.75rem;
+  color: #27AE60;
+}
+
+.chat-area .chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chat-welcome {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #AAA;
+}
+
+.chat-welcome p {
+  line-height: 1.8;
+}
+
+.chat-welcome .sub {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.chat-area .chat-message {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 90%;
+}
+
+.chat-area .chat-message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chat-area .message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.chat-area .chat-message.assistant .message-avatar {
+  background: #4A235A;
+  color: #FFF;
+}
+
+.chat-area .chat-message.user .message-avatar {
+  background: #C0392B;
+  color: #FFF;
+}
+
+.chat-area .message-content {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.chat-area .chat-message.assistant .message-content {
+  background: rgba(74, 35, 90, 0.5);
+  color: #CCC;
+}
+
+.chat-area .chat-message.user .message-content {
+  background: rgba(192, 57, 43, 0.5);
+  color: #FFF;
+}
+
+.chat-area .typing {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.chat-area .typing .dot {
+  width: 6px;
+  height: 6px;
+  background: #666;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out;
+}
+
+.chat-area .typing .dot:nth-child(1) { animation-delay: 0s; }
+.chat-area .typing .dot:nth-child(2) { animation-delay: 0.2s; }
+.chat-area .typing .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+.chat-area .chat-input {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.chat-area .chat-input input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: rgba(26, 26, 46, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 20px;
+  color: #FFF;
+  font-size: 0.9rem;
+}
+
+.chat-area .chat-input input:focus {
+  outline: none;
+  border-color: #D4AF37;
+}
+
+.chat-area .chat-input input::placeholder {
+  color: #666;
+}
+
+.chat-area .chat-input button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
+  border: none;
+  color: #FFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-area .chat-input button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.chat-area .chat-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==================== 大明早朝场景页面样式 ==================== */
+
+.ming-scene {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #0a0a15 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.ming-scene-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #D4AF37;
+}
+
+/* 顶部状态栏 */
+.ming-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid #D4AF37;
+}
+
+.ming-header .back-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 4px;
+  color: #D4AF37;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ming-header .back-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.ming-header .header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ming-header .era-badge {
+  padding: 0.25rem 0.5rem;
+  background: #D4AF37;
+  border-radius: 4px;
+  color: #1a1a1a;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.ming-header .header-title h1 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.5rem;
+  color: #D4AF37;
+  letter-spacing: 0.25rem;
+}
+
+.ming-header .header-stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.ming-header .stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ming-header .stat-icon {
+  font-size: 1.1rem;
+}
+
+.ming-header .stat-label {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.ming-header .stat-value {
+  color: #D4AF37;
+  font-weight: bold;
+  min-width: 2rem;
+}
+
+/* 主内容区 */
+.ming-main {
+  flex: 1;
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* 左侧朝堂区域 */
+.court-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 朝堂介绍 */
+.court-intro {
+  text-align: center;
+  max-width: 500px;
+  padding: 3rem;
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0.5) 0%, rgba(10, 10, 21, 0.5) 100%);
+  border: 2px solid #D4AF37;
+  border-radius: 16px;
+}
+
+.court-intro .intro-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.court-intro h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 2rem;
+  color: #D4AF37;
+  margin-bottom: 1rem;
+}
+
+.court-intro p {
+  color: #CCC;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.court-intro .intro-features {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.court-intro .intro-features .feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.court-intro .intro-features .feature-icon {
+  font-size: 1.5rem;
+}
+
+.court-intro .intro-features .feature span:last-child {
+  font-size: 0.85rem;
+  color: #AAA;
+}
+
+/* 朝堂决策 */
+.court-decision {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  background: rgba(42, 26, 16, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+}
+
+.day-indicator {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.day-indicator span {
+  padding: 0.5rem 1.5rem;
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 20px;
+  color: #D4AF37;
+  font-size: 0.9rem;
+}
+
+.issue-card {
+  background: rgba(26, 26, 46, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.issue-card h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.3rem;
+  color: #D4AF37;
+  margin-bottom: 0.5rem;
+}
+
+.issue-card p {
+  color: #CCC;
+  line-height: 1.6;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: rgba(26, 26, 46, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+  color: #FFF;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.option-btn:hover {
+  border-color: #D4AF37;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.option-btn.selected {
+  border-color: #D4AF37;
+  background: rgba(212, 175, 55, 0.2);
+}
+
+.option-letter {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 50%;
+  color: #D4AF37;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.confirm-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border: none;
+  border-radius: 8px;
+  color: #1a1a1a;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirm-btn:hover {
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
+
+/* 朝堂结果 */
+.court-result {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  background: rgba(42, 26, 16, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.court-result .result-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.court-result h3 {
+  color: #D4AF37;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.final-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.final-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.final-stat .label {
+  width: 3rem;
+  color: #AAA;
+  font-size: 0.85rem;
+}
+
+.final-stat .bar {
+  flex: 1;
+  height: 12px;
+  background: #1a1a1a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.final-stat .bar .fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.5s ease;
+}
+
+.final-stat .value {
+  width: 2rem;
+  color: #D4AF37;
+  font-weight: bold;
+}
+
+.result-summary {
+  background: rgba(26, 26, 46, 0.6);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.result-summary h4 {
+  color: #AAA;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.result-summary ul {
+  list-style: none;
+}
+
+.result-summary li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  font-size: 0.85rem;
+}
+
+.result-summary .record-day {
+  color: #666;
+  min-width: 3rem;
+}
+
+.result-summary .record-issue {
+  color: #D4AF37;
+  min-width: 5rem;
+}
+
+.result-summary .record-choice {
+  color: #CCC;
+}
+
+.court-result .exit-btn {
+  padding: 0.875rem 2rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 8px;
+  color: #AAA;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.court-result .exit-btn:hover {
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+
+/* 右侧边栏 */
+.sidebar-panel {
+  width: 280px;
+  background: rgba(42, 26, 16, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.panel-header h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.1rem;
+  color: #D4AF37;
+}
+
+.panel-content {
+  padding: 1rem;
+}
+
+.notice-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.notice-time {
+  font-size: 0.75rem;
+  color: #666;
+  min-width: 2rem;
+}
+
+.notice-text {
+  font-size: 0.85rem;
+  color: #AAA;
+}
+
+.officers-list {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.officers-list h4 {
+  color: #AAA;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.officer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.officer-avatar {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 4px;
+  color: #D4AF37;
+  font-size: 0.7rem;
+}
+
+.officer-name {
+  font-size: 0.85rem;
+  color: #CCC;
+}
+
+/* ==================== 角色匹配页面样式 ==================== */
+
+.match-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.match-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #D4AF37;
+}
+
+/* 顶部导航 */
+.match-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.match-header .back-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 4px;
+  color: #D4AF37;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.match-header .back-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.match-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.5rem;
+  color: #D4AF37;
+  letter-spacing: 0.25rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 20px;
+  color: #D4AF37;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* 主内容区 */
+.match-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem 2rem;
+  position: relative;
+}
+
+/* 匹配弹窗 */
+.match-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  text-align: center;
+  padding: 2rem 3rem;
+  background: rgba(192, 57, 43, 0.95);
+  border-radius: 16px;
+  animation: matchPopIn 0.5s ease-out;
+}
+
+@keyframes matchPopIn {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.match-hearts {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.match-popup h2 {
+  color: #FFF;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.match-popup p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+}
+
+/* 卡片容器 */
+.cards-container {
+  position: relative;
+  width: 320px;
+  height: 520px;
+}
+
+/* 卡片样式 */
+.card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #2a1a10 0%, #1a0f0a 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 20px;
+  overflow: visible;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-next {
+  transform: scale(0.95) translateY(10px);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.card-current {
+  z-index: 2;
+  cursor: pointer;
+}
+
+.card-current:hover {
+  transform: scale(1.02);
+}
+
+.card-image {
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #3d2817 0%, #2a1a10 100%);
+  flex-shrink: 0;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 3rem;
+  color: #FFF;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.card-content {
+  padding: 1rem 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-header {
+  margin-bottom: 0.75rem;
+}
+
+.card-header h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.75rem;
+  color: #FFF;
+}
+
+.card-title {
+  font-size: 0.9rem;
+  color: #D4AF37;
+}
+
+.card-desc {
+  color: #AAA;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  flex: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+.tag {
+  padding: 0.25rem 0.5rem;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  font-size: 0.7rem;
+  color: #D4AF37;
+}
+
+/* 卡片操作按钮 */
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 10px 0;
+}
+
+.action-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skip-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #FFF;
+}
+
+.skip-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.chat-btn {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+.chat-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+}
+
+.like-btn {
+  background: linear-gradient(135deg, #C0392B 0%, #E74C3C 100%);
+  box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+}
+
+.like-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(192, 57, 43, 0.5);
+}
+
+/* 滑动提示 */
+.swipe-hint {
+  display: flex;
+  justify-content: space-between;
+  width: 320px;
+  margin-top: 4rem;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+/* 没有更多 */
+.no-more {
+  text-align: center;
+  padding: 2rem;
+}
+
+.no-more-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.no-more h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.5rem;
+  color: #D4AF37;
+  margin-bottom: 0.5rem;
+}
+
+.no-more p {
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.restart-btn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border: none;
+  border-radius: 8px;
+  color: #1a1a1a;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.restart-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* 聊天弹窗 */
+.chat-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.chat-modal-content {
+  width: 100%;
+  max-width: 480px;
+  height: 80vh;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #2a1a10 0%, #1a0f0a 100%);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.chat-modal-header .close-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 4px;
+  color: #D4AF37;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.chat-target-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #FFF;
+  font-weight: 500;
+}
+
+.avatar-small {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #FFF;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chat-message {
+  max-width: 85%;
+}
+
+.chat-message.assistant {
+  align-self: flex-start;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+}
+
+.chat-message .message-content {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.chat-message .message-wrapper {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.msg-speak-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.msg-speak-btn:hover {
+  background: rgba(212, 175, 55, 0.3);
+  transform: scale(1.1);
+}
+
+.msg-speak-btn.speaking {
+  background: rgba(192, 57, 43, 0.3);
+  animation: pulse 1s infinite;
+}
+
+.chat-message.assistant .message-content {
+  background: rgba(74, 35, 90, 0.5);
+  color: #CCC;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-message.user .message-content {
+  background: rgba(192, 57, 43, 0.5);
+  color: #FFF;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-message .typing {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.75rem;
+}
+
+.chat-message .typing .dot {
+  width: 6px;
+  height: 6px;
+  background: #666;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out;
+}
+
+.chat-message .typing .dot:nth-child(1) { animation-delay: 0s; }
+.chat-message .typing .dot:nth-child(2) { animation-delay: 0.2s; }
+.chat-message .typing .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+.chat-input-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.chat-input-form input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: rgba(26, 26, 46, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 20px;
+  color: #FFF;
+  font-size: 0.9rem;
+}
+
+.chat-input-form input:focus {
+  outline: none;
+  border-color: #D4AF37;
+}
+
+.chat-input-form input::placeholder {
+  color: #666;
+}
+
+.chat-input-form button {
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
+  border: none;
+  border-radius: 20px;
+  color: #FFF;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-input-form button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.chat-input-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .cards-container {
+    width: 280px;
+    height: 420px;
+  }
+
+  .card-actions {
+    bottom: -50px;
+  }
+
+  .action-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+  }
+
+  .chat-btn {
+    width: 54px;
+    height: 54px;
+  }
+
+  .swipe-hint {
+    width: 280px;
+  }
+}
+
+/* ==================== 县衙断案场景页面样式 ==================== */
+
+.yamen-scene {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.yamen-scene-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #D4AF37;
+}
+
+/* 顶部状态栏 */
+.yamen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 2px solid #5D6D7E;
+}
+
+.yamen-header .back-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(93, 109, 126, 0.5);
+  border-radius: 4px;
+  color: #AAA;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yamen-header .back-btn:hover {
+  background: rgba(93, 109, 126, 0.1);
+}
+
+.yamen-header .header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.yamen-header .era-badge {
+  padding: 0.25rem 0.5rem;
+  background: #5D6D7E;
+  border-radius: 4px;
+  color: #FFF;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.yamen-header .header-title h1 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.5rem;
+  color: #5D6D7E;
+  letter-spacing: 0.25rem;
+}
+
+.yamen-header .header-stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.yamen-header .stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.yamen-header .stat-icon {
+  font-size: 1.1rem;
+}
+
+.yamen-header .stat-label {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.yamen-header .stat-value {
+  color: #5D6D7E;
+  font-weight: bold;
+}
+
+/* 主内容区 */
+.yamen-main {
+  flex: 1;
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* 左侧案件区域 */
+.case-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 案件介绍 */
+.case-intro {
+  text-align: center;
+  max-width: 500px;
+  padding: 3rem;
+  background: linear-gradient(180deg, rgba(28, 40, 51, 0.5) 0%, rgba(13, 13, 13, 0.5) 100%);
+  border: 2px solid #5D6D7E;
+  border-radius: 16px;
+}
+
+.case-intro .intro-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.case-intro h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 2rem;
+  color: #5D6D7E;
+  margin-bottom: 1rem;
+}
+
+.case-intro p {
+  color: #CCC;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.case-intro .intro-features {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.case-intro .intro-features .feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.case-intro .intro-features .feature-icon {
+  font-size: 1.5rem;
+}
+
+.case-intro .intro-features .feature span:last-child {
+  font-size: 0.85rem;
+  color: #AAA;
+}
+
+/* 调查阶段 */
+.investigation, .interrogation, .judgment {
+  width: 100%;
+  max-width: 700px;
+  padding: 2rem;
+  background: rgba(28, 40, 51, 0.6);
+  border: 1px solid rgba(93, 109, 126, 0.3);
+  border-radius: 16px;
+}
+
+.case-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.case-badge {
+  padding: 0.25rem 0.75rem;
+  background: rgba(93, 109, 126, 0.3);
+  border-radius: 4px;
+  color: #5D6D7E;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.case-title h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.3rem;
+  color: #FFF;
+}
+
+.case-desc {
+  color: #AAA;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}
+
+.evidence-section h4, .suspects-section h4 {
+  color: #5D6D7E;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.evidence-section .hint {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.evidence-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.evidence-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(93, 109, 126, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.evidence-item:hover {
+  border-color: #5D6D7E;
+}
+
+.evidence-item.selected {
+  border-color: #5D6D7E;
+  background: rgba(93, 109, 126, 0.2);
+}
+
+.evidence-item.key {
+  border-color: #D4AF37;
+}
+
+.evidence-item.key.selected {
+  background: rgba(212, 175, 55, 0.2);
+}
+
+.evidence-check {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(93, 109, 126, 0.3);
+  border-radius: 4px;
+  color: #5D6D7E;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.evidence-item.selected .evidence-check {
+  background: #5D6D7E;
+  color: #FFF;
+}
+
+.evidence-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.evidence-name {
+  color: #FFF;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.evidence-desc {
+  color: #888;
+  font-size: 0.75rem;
+}
+
+/* 审问阶段 */
+.suspects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.suspect-card {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(93, 109, 126, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.suspect-card:hover {
+  border-color: #5D6D7E;
+}
+
+.suspect-card.selected {
+  border-color: #5D6D7E;
+  background: rgba(93, 109, 126, 0.2);
+}
+
+.suspect-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.suspect-name {
+  color: #FFF;
+  font-weight: 500;
+}
+
+.suspect-role {
+  color: #5D6D7E;
+  font-size: 0.8rem;
+  padding: 0.125rem 0.5rem;
+  background: rgba(93, 109, 126, 0.3);
+  border-radius: 4px;
+}
+
+.suspect-statement {
+  color: #AAA;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* 判决阶段 */
+.judgment-content {
+  margin-bottom: 1.5rem;
+}
+
+.judgment-intro {
+  color: #FFF;
+  font-size: 1rem;
+  text-align: center;
+  padding: 1rem;
+  background: rgba(93, 109, 126, 0.2);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.final-select p {
+  color: #AAA;
+  margin-bottom: 1rem;
+}
+
+.select-options {
+  display: flex;
+  gap: 1rem;
+}
+
+.select-btn {
+  flex: 1;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(93, 109, 126, 0.3);
+  border-radius: 8px;
+  color: #AAA;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.select-btn:hover {
+  border-color: #5D6D7E;
+}
+
+.select-btn.selected {
+  border-color: #5D6D7E;
+  background: rgba(93, 109, 126, 0.3);
+  color: #FFF;
+}
+
+/* 按钮样式 */
+.next-btn, .confirm-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #5D6D7E 0%, #34495E 100%);
+  border: none;
+  border-radius: 8px;
+  color: #FFF;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.next-btn:hover:not(:disabled), .confirm-btn:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(93, 109, 126, 0.4);
+}
+
+.next-btn:disabled, .confirm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 结果阶段 */
+.case-result {
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  background: rgba(28, 40, 51, 0.6);
+  border: 1px solid rgba(93, 109, 126, 0.3);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.case-result .result-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.case-result h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.case-result h3:has(+ .result-icon) {
+  color: #27AE60;
+}
+
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-card {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.detail-card h4 {
+  color: #5D6D7E;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-card p {
+  color: #CCC;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.final-scores {
+  display: flex;
+  justify-content: space-around;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.final-scores .score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.final-scores .score span:first-child {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.final-scores .score .value {
+  color: #5D6D7E;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.case-result .exit-btn {
+  padding: 0.875rem 2rem;
+  background: transparent;
+  border: 1px solid rgba(93, 109, 126, 0.5);
+  border-radius: 8px;
+  color: #AAA;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.case-result .exit-btn:hover {
+  border-color: #5D6D7E;
+  color: #5D6D7E;
+}
+
+/* 右侧信息面板 */
+.info-panel {
+  width: 280px;
+  background: rgba(28, 40, 51, 0.6);
+  border: 1px solid rgba(93, 109, 126, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.info-panel .panel-header {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(93, 109, 126, 0.2);
+}
+
+.info-panel .panel-header h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.1rem;
+  color: #5D6D7E;
+}
+
+.info-panel .panel-content {
+  padding: 1rem;
+}
+
+.info-section {
+  margin-bottom: 1.5rem;
+}
+
+.info-section h4 {
+  color: #AAA;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(93, 109, 126, 0.1);
+}
+
+.info-item .label {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.info-item .value {
+  color: #CCC;
+  font-size: 0.8rem;
+}
+
+.tips-list {
+  list-style: none;
+  padding: 0;
+}
+
+.tips-list li {
+  padding: 0.5rem 0;
+  color: #AAA;
+  font-size: 0.8rem;
+  border-bottom: 1px solid rgba(93, 109, 126, 0.1);
+}
+
+.tips-list li::before {
+  content: "• ";
+  color: #5D6D7E;
+}
+
+.law-text {
+  color: #CCC;
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.6;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  border-left: 3px solid #5D6D7E;
+}
+
+/* ==================== 场景选择页面样式 ==================== */
+
+.scenes-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* 加载状态 */
+.scenes-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #D4AF37;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(212, 175, 55, 0.3);
+  border-top-color: #D4AF37;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 顶部导航 */
+.scenes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 4px;
+  color: #D4AF37;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.back-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.back-icon {
+  font-size: 1.2rem;
+}
+
+.scenes-title {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.5rem;
+  color: #D4AF37;
+  letter-spacing: 0.25rem;
+}
+
+.header-placeholder {
+  width: 80px;
+}
+
+/* 主内容区 */
+.scenes-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.scenes-intro {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.scenes-intro h2 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 2rem;
+  color: #FFF;
+  margin-bottom: 0.5rem;
+}
+
+.scenes-intro p {
+  color: #888;
+  font-size: 1rem;
+}
+
+/* 场景卡片网格 */
+.scenes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* 场景卡片 */
+.scene-card {
+  background: linear-gradient(180deg, #3d2817 0%, #2a1a10 100%);
+  border: 1px solid var(--scene-border, #D4AF37);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out backwards;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scene-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+              0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.scene-card.selected {
+  border-width: 2px;
+}
+
+/* 场景封面 */
+.scene-cover {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.scene-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.scene-bg::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(to top, #2a1a10, transparent);
+}
+
+.scene-icon {
+  font-size: 4rem;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.scene-era-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--scene-border, #D4AF37);
+  border-radius: 20px;
+  color: var(--scene-border, #D4AF37);
+  font-size: 0.75rem;
+}
+
+/* 场景信息 */
+.scene-info {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.scene-header {
+  margin-bottom: 0.75rem;
+}
+
+.scene-header h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.5rem;
+  color: #FFF;
+}
+
+.scene-subtitle {
+  font-size: 0.85rem;
+  color: var(--scene-border, #D4AF37);
+}
+
+.scene-desc {
+  color: #CCC;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* 特色玩法标签 */
+.scene-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-tag {
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  color: #AAA;
+}
+
+/* 场景属性 */
+.scene-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stat-item .stat-label {
+  font-size: 0.7rem;
+  color: #888;
+  width: 2rem;
+}
+
+.stat-item .stat-bar {
+  flex: 1;
+  height: 6px;
+  background: #1a1a1a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stat-item .stat-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.stat-item .stat-fill.talent { background: #C0392B; }
+.stat-item .stat-fill.prestige { background: #D4AF37; }
+.stat-item .stat-fill.wealth { background: #27AE60; }
+
+/* 进入按钮 */
+.scene-action {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.enter-btn {
+  width: 100%;
+  padding: 0.875rem;
+  background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
+  border: none;
+  border-radius: 8px;
+  color: #FFF;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1rem;
+  letter-spacing: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.enter-btn:hover {
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.4);
+  transform: translateY(-2px);
+}
+
+.enter-arrow {
+  transition: transform 0.2s ease;
+}
+
+.enter-btn:hover .enter-arrow {
+  transform: translateX(4px);
+}
+
+/* 用户信息栏 */
+.user-info-bar {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.user-info-bar strong {
+  color: #D4AF37;
+}
+
+.user-info-bar .divider {
+  margin: 0 0.5rem;
+  color: #555;
+}
+
+/* 底部 */
+.scenes-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #444;
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .scenes-header {
+    padding: 1rem;
+  }
+
+  .scenes-title {
+    font-size: 1.25rem;
+  }
+
+  .scenes-main {
+    padding: 1rem;
+  }
+
+  .scenes-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .scene-cover {
+    height: 150px;
+  }
+
+  .scene-icon {
+    font-size: 3rem;
+  }
+}
+
+/* 响应式 - 首页 */
+@media (max-width: 1200px) {
+  .widgets {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+  }
+
+  .sidebar-logo {
+    width: 100%;
+    border-bottom: none;
+    padding: 0.5rem;
+  }
+
+  .user-card, .scene-card, .match-card {
+    flex: 1;
+    min-width: 200px;
+    margin: 0.5rem;
+  }
+
+  .home-layout {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <defs>
+    <!-- 大唐诗会渐变 -->
+    <linearGradient id="tangGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2C1810"/>
+      <stop offset="100%" style="stop-color:#4A235A"/>
+    </linearGradient>
+    <!-- 大明早朝渐变 -->
+    <linearGradient id="mingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <!-- 县衙断案渐变 -->
+    <linearGradient id="yamenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1C2833"/>
+      <stop offset="100%" style="stop-color:#17202A"/>
+    </linearGradient>
+    <!-- 悬停光晕 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="600" height="400" fill="#0D0D0D"/>
+
+  <!-- 标题 -->
+  <text x="300" y="35" text-anchor="middle" font-family="'Ma Shan Zheng', 'STKaiti', serif"
+        font-size="24" fill="#D4AF37" letter-spacing="8">山河社稷图</text>
+  <text x="300" y="55" text-anchor="middle" font-family="'Noto Serif SC', serif"
+        font-size="10" fill="#666" letter-spacing="4">选择你要穿越的时代</text>
+
+  <!-- 场景卡片组 -->
+  <g transform="translate(50, 80)">
+
+    <!-- 大唐诗会卡片 -->
+    <g class="scene-card" transform="translate(0, 0)">
+      <rect width="150" height="220" rx="12" fill="url(#tangGrad)"
+            stroke="#E74C3C" stroke-width="2" filter="url(#glow)"/>
+      <!-- 装饰牡丹 -->
+      <g transform="translate(75, 40)" opacity="0.6">
+        <circle cx="0" cy="0" r="25" fill="none" stroke="#FFD700" stroke-width="1"/>
+        <circle cx="0" cy="0" r="15" fill="none" stroke="#E74C3C" stroke-width="1"/>
+        <circle cx="0" cy="0" r="8" fill="#E74C3C"/>
+      </g>
+      <!-- 灯笼 -->
+      <g transform="translate(30, 80)">
+        <rect x="-8" y="-20" width="16" height="8" fill="#8B4513"/>
+        <ellipse cx="0" cy="5" rx="15" ry="20" fill="#FF4500" opacity="0.8"/>
+        <ellipse cx="0" cy="5" rx="12" ry="16" fill="#FFD700" opacity="0.3"/>
+      </g>
+      <!-- 文字 -->
+      <text x="75" y="170" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+            font-size="22" fill="#FFF">大唐诗会</text>
+      <text x="75" y="190" text-anchor="middle" font-family="'Noto Serif SC', serif"
+            font-size="9" fill="#AAA">曲江流饮 · 诗酒趁年华</text>
+      <!-- 在线人数 -->
+      <g transform="translate(75, 205)">
+        <circle cx="-15" cy="0" r="3" fill="#27AE60"/>
+        <text x="-8" y="3" font-size="8" fill="#888">128人在线</text>
+      </g>
+    </g>
+
+    <!-- 大明早朝卡片 -->
+    <g class="scene-card" transform="translate(225, 0)">
+      <rect width="150" height="220" rx="12" fill="url(#mingGrad)"
+            stroke="#D4AF37" stroke-width="2" filter="url(#glow)"/>
+      <!-- 龙纹 -->
+      <g transform="translate(75, 35)" opacity="0.4">
+        <path d="M-30,0 Q-20,-15 0,-10 Q20,-5 30,10 Q35,20 20,25 Q5,30 -10,20 Q-25,10 -30,0"
+              fill="none" stroke="#FFD700" stroke-width="2"/>
+      </g>
+      <!-- 宫殿剪影 -->
+      <g transform="translate(75, 90)" fill="#2F4F4F">
+        <rect x="-40" y="-20" width="80" height="40"/>
+        <polygon points="-50,20 -40,-10 -30,20"/>
+        <polygon points="-20,20 -10,-15 0,20"/>
+        <polygon points="10,20 20,-15 30,20"/>
+        <polygon points="30,20 40,-10 50,20"/>
+      </g>
+      <!-- 文字 -->
+      <text x="75" y="170" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+            font-size="22" fill="#FFF">大明早朝</text>
+      <text x="75" y="190" text-anchor="middle" font-family="'Noto Serif SC', serif"
+            font-size="9" fill="#AAA">紫禁城中 · 伴君如伴虎</text>
+      <!-- 在线人数 -->
+      <g transform="translate(75, 205)">
+        <circle cx="-15" cy="0" r="3" fill="#27AE60"/>
+        <text x="-8" y="3" font-size="8" fill="#888">256人在线</text>
+      </g>
+    </g>
+
+    <!-- 县衙断案卡片 -->
+    <g class="scene-card" transform="translate(450, 0)">
+      <rect width="150" height="220" rx="12" fill="url(#yamenGrad)"
+            stroke="#5D6D7E" stroke-width="2" filter="url(#glow)"/>
+      <!-- 惊堂木 -->
+      <g transform="translate(75, 50)">
+        <rect x="-20" y="-10" width="40" height="25" rx="3" fill="#8B4513"/>
+        <rect x="-18" y="-8" width="36" height="8" fill="#A0522D"/>
+      </g>
+      <!-- 明镜高悬匾额 -->
+      <g transform="translate(75, 100)">
+        <rect x="-35" y="-10" width="70" height="25" fill="#1A1A1A" stroke="#CD853F" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+              font-size="10" fill="#FFD700">明镜高悬</text>
+      </g>
+      <!-- 文字 -->
+      <text x="75" y="170" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+            font-size="22" fill="#FFF">县衙断案</text>
+      <text x="75" y="190" text-anchor="middle" font-family="'Noto Serif SC', serif"
+            font-size="9" fill="#AAA">青天大老爷 · 明察秋毫</text>
+      <!-- 在线人数 -->
+      <g transform="translate(75, 205)">
+        <circle cx="-15" cy="0" r="3" fill="#27AE60"/>
+        <text x="-8" y="3" font-size="8" fill="#888">89人在线</text>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- 底部装饰 -->
+  <g transform="translate(300, 370)" opacity="0.3">
+    <path d="M-100,0 Q-50,-10 0,0 Q50,10 100,0" fill="none" stroke="#D4AF37" stroke-width="1"/>
+    <circle cx="-80" cy="0" r="2" fill="#D4AF37"/>
+    <circle cx="-40" cy="-3" r="1.5" fill="#D4AF37"/>
+    <circle cx="0" cy="0" r="2" fill="#D4AF37"/>
+    <circle cx="40" cy="3" r="1.5" fill="#D4AF37"/>
+    <circle cx="80" cy="0" r="2" fill="#D4AF37"/>
+  </g>
+
+</svg>

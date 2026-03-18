@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <!-- 主背景渐变 -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#0a0a15"/>
+    </radialGradient>
+    <!-- 金色渐变 -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700"/>
+      <stop offset="50%" style="stop-color:#D4AF37"/>
+      <stop offset="100%" style="stop-color:#B8860B"/>
+    </linearGradient>
+    <!-- 红色渐变 -->
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E74C3C"/>
+      <stop offset="100%" style="stop-color:#C0392B"/>
+    </linearGradient>
+    <!-- 外发光 -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景圆 -->
+  <circle cx="100" cy="100" r="95" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+
+  <!-- 内部装饰圆环 -->
+  <circle cx="100" cy="100" r="85" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.5"/>
+
+  <!-- 龙纹装饰 - 上方 -->
+  <g transform="translate(100, 45)" opacity="0.6">
+    <path d="M-25,0 Q-15,-12 0,-8 Q15,-4 20,8 Q23,15 12,18 Q4,20 -5,12 Q-15,5 -20,-2 Q-23,-8 -25,0"
+          fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+  </g>
+
+  <!-- 凤纹装饰 - 下方 -->
+  <g transform="translate(100, 155)" opacity="0.4">
+    <path d="M-20,0 Q-12,-8 0,-5 Q12,-2 15,6 Q17,10 8,12 Q2,13 -5,8 Q-12,3 -15,-2 Q-18,-6 -20,0"
+          fill="none" stroke="#C0392B" stroke-width="1"/>
+  </g>
+
+  <!-- 主文字 - 古今幻境 -->
+  <text x="100" y="95" text-anchor="middle" font-family="'Ma Shan Zheng', 'STKaiti', 'KaiTi', serif"
+        font-size="32" fill="url(#goldGrad)" filter="url(#glow)" letter-spacing="4">
+    古今幻境
+  </text>
+
+  <!-- 英文副标题 -->
+  <text x="100" y="118" text-anchor="middle" font-family="'Noto Serif SC', serif"
+        font-size="8" fill="#888" letter-spacing="2">
+    CHRONICLE REALMS
+  </text>
+
+  <!-- 印章装饰 -->
+  <g transform="translate(100, 145)">
+    <rect x="-18" y="-8" width="36" height="18" rx="3" fill="url(#redGrad)" filter="url(#glow)"/>
+    <text x="0" y="4" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+          font-size="10" fill="#FFF" letter-spacing="2">入梦</text>
+  </g>
+
+  <!-- 星辰点缀 -->
+  <g fill="url(#goldGrad)" opacity="0.6">
+    <circle cx="40" cy="60" r="1.5"/>
+    <circle cx="160" cy="55" r="1"/>
+    <circle cx="35" cy="140" r="1"/>
+    <circle cx="165" cy="135" r="1.5"/>
+    <circle cx="55" cy="170" r="1"/>
+    <circle cx="145" cy="175" r="1"/>
+  </g>
+
+  <!-- 左右装饰线 -->
+  <g stroke="url(#goldGrad)" stroke-width="1" opacity="0.4">
+    <line x1="30" y1="95" x2="50" y2="95"/>
+    <line x1="150" y1="95" x2="170" y2="95"/>
+  </g>
+
+</svg>

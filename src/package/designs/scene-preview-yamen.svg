@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <!-- 县衙场景渐变 -->
+    <linearGradient id="yamenSceneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0a"/>
+      <stop offset="50%" style="stop-color:#1C2833"/>
+      <stop offset="100%" style="stop-color:#0B0B0B"/>
+    </linearGradient>
+    <!-- 匾额渐变 -->
+    <linearGradient id="plaqueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a"/>
+      <stop offset="100%" style="stop-color:#0a0a0a"/>
+    </linearGradient>
+    <!-- 木质纹理 -->
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8B4513"/>
+      <stop offset="50%" style="stop-color:#A0522D"/>
+      <stop offset="100%" style="stop-color:#8B4513"/>
+    </linearGradient>
+    <!-- 烛光 -->
+    <radialGradient id="yamenGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB347" stop-opacity="0.5"/>
+      <stop offset="100%" style="stop-color:#FFB347" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="400" height="300" fill="url(#yamenSceneGrad)"/>
+
+  <!-- 县衙大堂背景 -->
+  <g transform="translate(0, 20)">
+    <!-- 墙壁 -->
+    <rect x="30" y="30" width="340" height="250" fill="#1a1a1a"/>
+
+    <!-- 明镜高悬匾额 -->
+    <g transform="translate(200, 60)">
+      <rect x="-70" y="-15" width="140" height="45" rx="3" fill="url(#plaqueGrad)"
+            stroke="#CD853F" stroke-width="3"/>
+      <rect x="-65" y="-10" width="130" height="35" rx="2" fill="none"
+            stroke="#FFD700" stroke-width="1" opacity="0.5"/>
+      <!-- 文字 -->
+      <text x="0" y="8" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+            font-size="24" fill="#FFD700" letter-spacing="4">明镜高悬</text>
+    </g>
+
+    <!-- 两侧对联 -->
+    <g transform="translate(60, 90)" opacity="0.8">
+      <text x="0" y="0" font-family="'Ma Shan Zheng', serif"
+            font-size="12" fill="#CD853F" writing-mode="tb">上</text>
+      <text x="0" y="20" font-family="'Ma Shan Zheng', serif"
+            font-size="10" fill="#888">铁面无私</text>
+      <text x="0" y="40" font-family="'Ma Shan Zheng', serif"
+            font-size="10" fill="#888">辨忠奸</text>
+    </g>
+    <g transform="translate(340, 90)" opacity="0.8">
+      <text x="0" y="0" font-family="'Ma Shan Zheng', serif"
+            font-size="12" fill="#CD853F" writing-mode="tb">下</text>
+      <text x="0" y="20" font-family="'Ma Shan Zheng', serif"
+            font-size="10" fill="#888">执法如山</text>
+      <text x="0" y="40" font-family="'Ma Shan Zheng', serif"
+            font-size="10" fill="#888">护正义</text>
+    </g>
+
+    <!-- 公案桌 -->
+    <g transform="translate(200, 150)">
+      <rect x="-80" y="0" width="160" height="30" rx="2" fill="url(#woodGrad)"/>
+      <rect x="-75" y="3" width="150" height="24" fill="#6B3E26" opacity="0.5"/>
+      <!-- 桌旗 -->
+      <path d="M-30,0 L-20,-10 L-10,0 Z" fill="#8B0000"/>
+      <rect x="-30" y="0" width="60" height="3" fill="#8B0000"/>
+    </g>
+
+    <!-- 惊堂木 -->
+    <g transform="translate(200, 175)">
+      <rect x="-15" y="-8" width="30" height="16" rx="2" fill="#5D4037"/>
+      <rect x="-12" y="-6" width="24" height="6" fill="#795548" opacity="0.6"/>
+    </g>
+
+    <!-- 令签筒 -->
+    <g transform="translate(280, 160)">
+      <rect x="-8" y="0" width="16" height="35" rx="2" fill="#5D4037"/>
+      <ellipse cx="0" cy="0" rx="8" ry="3" fill="#6B4423"/>
+      <!-- 签子 -->
+      <g fill="#D7CCC8" opacity="0.8">
+        <rect x="-4" y="-25" width="2" height="20" rx="1"/>
+        <rect x="-1" y="-22" width="2" height="20" rx="1"/>
+        <rect x="2" y="-25" width="2" height="20" rx="1"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 烛光 -->
+  <g>
+    <circle cx="80" cy="120" r="40" fill="url(#yamenGlow)" opacity="0.1"/>
+    <circle cx="320" cy="120" r="40" fill="url(#yamenGlow)" opacity="0.1"/>
+    <!-- 蜡烛 -->
+    <g transform="translate(80, 115)">
+      <rect x="-2" y="0" width="4" height="12" fill="#F5DEB3"/>
+      <ellipse cx="0" cy="-2" rx="2" ry="4" fill="#FFB347"/>
+    </g>
+    <g transform="translate(320, 115)">
+      <rect x="-2" y="0" width="4" height="12" fill="#F5DEB3"/>
+      <ellipse cx="0" cy="-2" rx="2" ry="4" fill="#FFB347"/>
+    </g>
+  </g>
+
+  <!-- 原告被告牌 -->
+  <g transform="translate(0, 200)">
+    <!-- 原告 -->
+    <g transform="translate(80, 50)">
+      <rect x="-30" y="0" width="60" height="35" rx="2" fill="#8B0000"/>
+      <text x="0" y="15" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+            font-size="14" fill="#FFF" letter-spacing="2">原告</text>
+      <text x="0" y="28" text-anchor="middle" font-family="'Noto Serif SC', serif"
+            font-size="7" fill="#CCC">王氏</text>
+    </g>
+    <!-- 被告 -->
+    <g transform="translate(320, 50)">
+      <rect x="-30" y="0" width="60" height="35" rx="2" fill="#1a1a1a"/>
+      <text x="0" y="15" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+            font-size="14" fill="#CCC" letter-spacing="2">被告</text>
+      <text x="0" y="28" text-anchor="middle" font-family="'Noto Serif SC', serif"
+            font-size="7" fill="#888">李某</text>
+    </g>
+  </g>
+
+  <!-- 堂下站位标记 -->
+  <g transform="translate(0, 260)">
+    <ellipse cx="100" cy="10" rx="25" ry="5" fill="#2F4F4F" opacity="0.5"/>
+    <ellipse cx="300" cy="10" rx="25" ry="5" fill="#2F4F4F" opacity="0.5"/>
+    <!-- 站位标记 -->
+    <g fill="#5D6D7E" opacity="0.6">
+      <circle cx="100" cy="0" r="4"/>
+      <rect x="96" y="5" width="8" height="15" rx="2"/>
+      <circle cx="300" cy="0" r="4"/>
+      <rect x="296" y="5" width="8" height="15" rx="2"/>
+    </g>
+  </g>
+
+  <!-- 地面 -->
+  <rect x="0" y="275" width="400" height="25" fill="#0a0a0a"/>
+  <line x1="0" y1="275" x2="400" y2="275" stroke="#5D6D7E" stroke-width="1" opacity="0.3"/>
+
+  <!-- 场景名称 -->
+  <g transform="translate(200, 270)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+          font-size="18" fill="#CD853F" letter-spacing="4">县衙大堂</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Noto Serif SC', serif"
+          font-size="9" fill="#888">明清公堂 · 明察秋毫</text>
+  </g>
+
+</svg>

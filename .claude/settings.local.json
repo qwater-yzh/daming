@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(kill:*)",
+      "Bash(pkill:*)",
+      "Bash(powershell -Command \"Stop-Process -Id 6092 -Force\")",
+      "Bash(npx prisma:*)",
+      "Bash(npm run:*)",
+      "WebFetch(domain:minimax-algeng-chat-tts-us.oss-us-east-1.aliyuncs.com)",
+      "Bash(npm install:*)",
+      "WebFetch(domain:aqtuvar74n9u.space.minimaxi.com)",
+      "WebFetch(domain:develop-docs.second.me)",
+      "Bash(npx tsc:*)"
+    ]
+  }
+}

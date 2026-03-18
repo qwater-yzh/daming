@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <!-- 大明早朝场景渐变 -->
+    <linearGradient id="mingSceneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a15"/>
+      <stop offset="50%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#0f0f1a"/>
+    </linearGradient>
+    <!-- 柱子渐变 -->
+    <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#B22222"/>
+      <stop offset="50%" style="stop-color:#8B0000"/>
+      <stop offset="100%" style="stop-color:#5c0000"/>
+    </linearGradient>
+    <!-- 金色装饰 -->
+    <linearGradient id="goldDecor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700"/>
+      <stop offset="100%" style="stop-color:#D4AF37"/>
+    </linearGradient>
+    <!-- 烛光 -->
+    <radialGradient id="candleGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFA500" stop-opacity="0.6"/>
+      <stop offset="100%" style="stop-color:#FFA500" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="400" height="300" fill="url(#mingSceneGrad)"/>
+
+  <!-- 蟠龙金柱 -->
+  <g>
+    <!-- 左柱 -->
+    <g transform="translate(60, 50)">
+      <rect x="0" y="0" width="25" height="250" fill="url(#pillarGrad)"/>
+      <!-- 龙纹 -->
+      <g fill="none" stroke="url(#goldDecor)" stroke-width="1.5" opacity="0.6">
+        <path d="M-15,30 Q-25,20 -15,10 Q0,0 15,10 Q25,20 15,30 Q0,40 -15,30"/>
+        <path d="M-12,60 Q-20,50 -12,40 Q0,30 12,40 Q20,50 12,60 Q0,70 -12,60"/>
+        <path d="M-12,90 Q-20,80 -12,70 Q0,60 12,70 Q20,80 12,90 Q0,100 -12,90"/>
+        <path d="M-12,120 Q-20,110 -12,100 Q0,90 12,100 Q20,110 12,120 Q0,130 -12,120"/>
+        <path d="M-12,150 Q-20,140 -12,130 Q0,120 12,130 Q20,140 12,150 Q0,160 -12,150"/>
+        <path d="M-12,180 Q-20,170 -12,160 Q0,150 12,160 Q20,170 12,180 Q0,190 -12,180"/>
+        <path d="M-12,210 Q-20,200 -12,190 Q0,180 12,190 Q20,200 12,210 Q0,220 -12,210"/>
+      </g>
+    </g>
+
+    <!-- 右柱 -->
+    <g transform="translate(315, 50)">
+      <rect x="0" y="0" width="25" height="250" fill="url(#pillarGrad)"/>
+      <!-- 龙纹 -->
+      <g fill="none" stroke="url(#goldDecor)" stroke-width="1.5" opacity="0.6">
+        <path d="M-15,30 Q-25,20 -15,10 Q0,0 15,10 Q25,20 15,30 Q0,40 -15,30"/>
+        <path d="M-12,60 Q-20,50 -12,40 Q0,30 12,40 Q20,50 12,60 Q0,70 -12,60"/>
+        <path d="M-12,90 Q-20,80 -12,70 Q0,60 12,70 Q20,80 12,90 Q0,100 -12,90"/>
+        <path d="M-12,120 Q-20,110 -12,100 Q0,90 12,100 Q20,110 12,120 Q0,130 -12,120"/>
+        <path d="M-12,150 Q-20,140 -12,130 Q0,120 12,130 Q20,140 12,150 Q0,160 -12,150"/>
+        <path d="M-12,180 Q-20,170 -12,160 Q0,150 12,160 Q20,170 12,180 Q0,190 -12,180"/>
+        <path d="M-12,210 Q-20,200 -12,190 Q0,180 12,190 Q20,200 12,210 Q0,220 -12,210"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 丹陛下 -->
+  <g transform="translate(0, 280)">
+    <rect x="0" y="0" width="400" height="20" fill="#2F4F4F"/>
+    <line x1="0" y1="2" x2="400" y2="2" stroke="#D4AF37" stroke-width="0.5" opacity="0.5"/>
+    <line x1="0" y1="18" x2="400" y2="18" stroke="#D4AF37" stroke-width="0.5" opacity="0.5"/>
+  </g>
+
+  <!-- 龙椅 -->
+  <g transform="translate(160, 120)">
+    <!-- 椅背 -->
+    <rect x="0" y="0" width="80" height="70" rx="5" fill="#8B0000"/>
+    <rect x="5" y="5" width="70" height="60" rx="3" fill="#5c0000"/>
+    <!-- 龙纹椅背 -->
+    <g fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.8">
+      <path d="M20,15 Q40,5 60,15 Q70,25 60,35 Q40,45 20,35 Q10,25 20,15"/>
+    </g>
+    <!-- 椅座 -->
+    <rect x="5" y="75" width="70" height="25" rx="3" fill="#8B0000"/>
+    <!-- 扶手 -->
+    <rect x="-10" y="65" width="15" height="35" rx="3" fill="#8B0000"/>
+    <rect x="75" y="65" width="15" height="35" rx="3" fill="#8B0000"/>
+    <!-- 座椅 -->
+    <rect x="0" y="100" width="80" height="15" rx="2" fill="#5c0000"/>
+  </g>
+
+  <!-- 烛光效果 -->
+  <g>
+    <circle cx="120" cy="180" r="50" fill="url(#candleGlow)" opacity="0.15"/>
+    <circle cx="280" cy="180" r="50" fill="url(#candleGlow)" opacity="0.15"/>
+    <!-- 蜡烛 -->
+    <g transform="translate(120, 175)">
+      <rect x="-3" y="0" width="6" height="15" fill="#FFF5E6"/>
+      <ellipse cx="0" cy="-2" rx="3" ry="5" fill="#FFD700"/>
+    </g>
+    <g transform="translate(280, 175)">
+      <rect x="-3" y="0" width="6" height="15" fill="#FFF5E6"/>
+      <ellipse cx="0" cy="-2" rx="3" ry="5" fill="#FFD700"/>
+    </g>
+  </g>
+
+  <!-- 云纹装饰 -->
+  <g fill="#1a1a2e" opacity="0.5">
+    <ellipse cx="80" cy="40" rx="30" ry="10"/>
+    <ellipse cx="320" cy="40" rx="30" ry="10"/>
+    <ellipse cx="200" cy="30" rx="40" ry="12"/>
+  </g>
+
+  <!-- 百官朝服剪影 -->
+  <g transform="translate(0, 200)">
+    <!-- 第一排 -->
+    <g transform="translate(80, 0)" opacity="0.5">
+      <circle cx="0" cy="0" r="6" fill="#1a1a1a"/>
+      <rect x="-8" y="8" width="16" height="30" fill="#1a1a1a"/>
+    </g>
+    <g transform="translate(110, 0)" opacity="0.5">
+      <circle cx="0" cy="0" r="6" fill="#1a1a1a"/>
+      <rect x="-8" y="8" width="16" height="30" fill="#1a1a1a"/>
+    </g>
+    <g transform="translate(140, 0)" opacity="0.5">
+      <circle cx="0" cy="0" r="6" fill="#1a1a1a"/>
+      <rect x="-8" y="8" width="16" height="30" fill="#1a1a1a"/>
+    </g>
+    <g transform="translate(260, 0)" opacity="0.5">
+      <circle cx="0" cy="0" r="6" fill="#1a1a1a"/>
+      <rect x="-8" y="8" width="16" height="30" fill="#1a1a1a"/>
+    </g>
+    <g transform="translate(290, 0)" opacity="0.5">
+      <circle cx="0" cy="0" r="6" fill="#1a1a1a"/>
+      <rect x="-8" y="8" width="16" height="30" fill="#1a1a1a"/>
+    </g>
+    <g transform="translate(320, 0)" opacity="0.5">
+      <circle cx="0" cy="0" r="6" fill="#1a1a1a"/>
+      <rect x="-8" y="8" width="16" height="30" fill="#1a1a1a"/>
+    </g>
+    <!-- 第二排 -->
+    <g transform="translate(95, 40)" opacity="0.4">
+      <circle cx="0" cy="0" r="5" fill="#1a1a1a"/>
+      <rect x="-6" y="6" width="12" height="25" fill="#1a1a1a"/>
+    </g>
+    <g transform="translate(130, 40)" opacity="0.4">
+      <circle cx="0" cy="0" r="5" fill="#1a1a1a"/>
+      <rect x="-6" y="6" width="12" height="25" fill="#1a1a1a"/>
+    </g>
+    <g transform="translate(270, 40)" opacity="0.4">
+      <circle cx="0" cy="0" r="5" fill="#1a1a1a"/>
+      <rect x="-6" y="6" width="12" height="25" fill="#1a1a1a"/>
+    </g>
+    <g transform="translate(305, 40)" opacity="0.4">
+      <circle cx="0" cy="0" r="5" fill="#1a1a1a"/>
+      <rect x="-6" y="6" width="12" height="25" fill="#1a1a1a"/>
+    </g>
+  </g>
+
+  <!-- 场景名称 -->
+  <g transform="translate(200, 270)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Ma Shan Zheng', serif"
+          font-size="18" fill="#D4AF37" letter-spacing="4">金銮殿</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Noto Serif SC', serif"
+          font-size="9" fill="#888">大明皇朝 · 紫禁城中</text>
+  </g>
+
+</svg>
